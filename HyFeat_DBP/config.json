@@ -1,0 +1,50 @@
+{
+  "project": "HyFeat-DBP-DNN",
+  "seed": 12345,
+  "input": {
+    "fasta_path": "data/proteins.fasta",
+    "labels_path": "data/labels.csv",
+    "label_column": "Label",
+    "positive_label": 1,
+    "negative_label": 0
+  },
+  "features": {
+    "GAAC": 5,
+    "GDPC": 25,
+    "DPC": 400,
+    "DDE": 400,
+    "hybrid_total": 830,
+    "order": [
+      "GAAC",
+      "GDPC",
+      "DPC",
+      "DDE"
+    ]
+  },
+  "preprocessing": {
+    "standardize": true,
+    "pca_components": 400,
+    "fit_preprocessing_on_training_only": true
+  },
+  "dnn": {
+    "hidden_units": [
+      156,
+      128,
+      64,
+      32,
+      16,
+      8
+    ],
+    "dropout_rate": 0.4,
+    "l2_strength": 0.001,
+    "kernel_initializer": "he_uniform",
+    "hidden_activation": "relu",
+    "output_activation": "sigmoid",
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "epochs": 100,
+    "batch_size": 16,
+    "default_threshold": 0.5
+  }
+}
